@@ -187,37 +187,101 @@
 
 # Find product search example => medical shop stock
 
-med = ["paracetamol", "crocin", "dolo650", "dolo500", "disprin", "combiflam"]
+# med = ["paracetamol", "crocin", "dolo650", "dolo500", "disprin", "combiflam"]
 
-def medical_shop(med):
-    search = input("enter the medicine name that to be seached:")
-    for i in range(len(med)):
-        if med[i] == search:
-            print("medicine found:", med[i])
-            break
-    else:
-        print("medicine not found") 
+# def medical_shop(med):
+#     search = input("enter the medicine name that to be seached:")
+#     for i in range(len(med)):
+#         if med[i] == search:
+#             print("medicine found:", med[i])
+#             break
+#     else:
+#         print("medicine not found") 
 
 
-##########################################################################################
-# bubble sort algorithm => Write a program to get 5 numbers from the user and sort them
+# ##########################################################################################
+# # bubble sort algorithm => Write a program to get 5 numbers from the user and sort them
 
-p1=int(input("enter the first number: "))
-p2=int(input("enter the second number: "))
-p3=int(input("enter the third number: "))
-p4=int(input("enter the fourth number: "))
-p5=int(input("enter the fifth number: "))
+# p1=int(input("enter the first number: "))
+# p2=int(input("enter the second number: "))
+# p3=int(input("enter the third number: "))
+# p4=int(input("enter the fourth number: "))
+# p5=int(input("enter the fifth number: "))
 
-phonenumbers = [p1, p2, p3, p4, p5]
+# phonenumbers = [p1, p2, p3, p4, p5]
 
-for i in range(len(phonenumbers)):
-    for j in range(0, len(phonenumbers) - i - 1):
-        if phonenumbers[j] > phonenumbers[j + 1]:
-            # swap
-            phonenumbers[j], phonenumbers[j + 1] = phonenumbers[j + 1], phonenumbers[j]  
-print("sorted numbers in ascending order:", phonenumbers)   
+# for i in range(len(phonenumbers)):
+#     for j in range(0, len(phonenumbers) - i - 1):
+#         if phonenumbers[j] > phonenumbers[j + 1]:
+#             # swap
+#             phonenumbers[j], phonenumbers[j + 1] = phonenumbers[j + 1], phonenumbers[j]  
+# print("sorted numbers in ascending order:", phonenumbers)   
             
 #############################################################################################
 
-#Write a Merge Sort program for descending order.\
-# Quick sort - Works based on Pivot
+#Write a Merge Sort program for descending order.
+
+def merge_sort_desc(arr):
+    if len(arr) > 1:
+        #step1: dividing the array into 2 halves 
+        mid = len(arr) // 2
+        left = arr[:mid]
+        right = arr[mid:]
+
+        merge_sort_desc(left)
+        merge_sort_desc(right)
+
+        i = j = k = 0
+
+        while i < len(left) and j < len(right):
+            if left[i] > right[j]:      # bigone first
+                arr[k] = left[i]
+                i += 1
+            else:
+                arr[k] = right[j]
+                j += 1
+            k += 1
+
+        while i < len(left):
+            arr[k] = left[i]
+            i += 1
+            k += 1
+
+        while j < len(right):
+            arr[k] = right[j]
+            j += 1
+            k += 1
+
+arr = [38, 27, 43, 3, 9, 82, 10]
+merge_sort_desc(arr)
+print(arr)  # [82, 43, 38, 27, 10, 9, 3]
+
+###################################################################################
+
+
+# Quick sort - Works based on Pivot for desending order
+
+#quick sort
+
+arr = [50, 30, 70, 10, 90, 20, 60]
+
+pivot = arr[-1]
+
+left = []
+right = []
+
+for num in arr[:-1]:
+
+    if num > pivot:
+        left.append(num)
+    else:
+        right.append(num)
+
+
+print("Pivot:", pivot)
+print("Right:", right)
+print("Left:", left)
+
+print("Sorted Array in Descending Order:", left + [pivot] + right)  # [90, 70, 60, 50, 30, 20, 10]
+
+##############################################################
