@@ -119,6 +119,7 @@ This is a merry-go-round train.
 The last coach is connected back to the first coach. There is no end. You keep going round and round.
 It's like a song on repeat mode, or players taking turns in a game again and again.
 Use: When you need to come back to the start again and again.
+example : music playlist
 It also has 2 sub-types:
 Circular Singly: Goes in a circle, but only forward.Circular Doubly: Goes in a circle, and you can move both forward and backward.Difference at a GlancePointSinglyDoublyCircularMovementForward onlyForward + BackwardIn a circleLast coachPoints to nothingPoints to nothingPoints to the first coachMemoryLessMoreDepends on the typeDifficultyVery easyA little harderNeed to be carefulExampleOne-way roadTwo-way roadMerry-go-roundRemember it like this:
-Singly = One-wayDoubly = Two-wayCircular = Round
+Singly = One-wayDoubly = Two-wayCircular = Round   

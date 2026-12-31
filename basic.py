@@ -311,5 +311,33 @@
 ####################################################################
 Linked_List
 
+# Create a Node class
+class Node:
+    def _init_(self, data):
+        self.data = data
+        self.next = None
+
+
+# Create nodes
+node1 = Node(10)
+node2 = Node(20)
+node3 = Node(30)
+
+# Link nodes
+node1.next = node2
+node2.next = node3
+
+# Head node
+head = node1
+
+# Display linked list
+temp = head
+
+while temp is not None:
+    print(temp.data, end=" -> ")
+    temp = temp.next
+
+print("None")
+
 
 
