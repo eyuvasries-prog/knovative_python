@@ -100,6 +100,7 @@ It is very fast, so it is used in most real applications.
 - **Linear Search** = Search one by one
 - **Binary Search** = Search half by half
 
+###############################################################################################################3
 What is a Linked List?
 Think of it like a train.
 Each coach is called a Node. Every coach has 2 things:
@@ -123,3 +124,112 @@ example : music playlist
 It also has 2 sub-types:
 Circular Singly: Goes in a circle, but only forward.Circular Doubly: Goes in a circle, and you can move both forward and backward.Difference at a GlancePointSinglyDoublyCircularMovementForward onlyForward + BackwardIn a circleLast coachPoints to nothingPoints to nothingPoints to the first coachMemoryLessMoreDepends on the typeDifficultyVery easyA little harderNeed to be carefulExampleOne-way roadTwo-way roadMerry-go-roundRemember it like this:
 Singly = One-wayDoubly = Two-wayCircular = Round   
+###########################################################################################################
+# Linked List
+
+A Linked List is a linear data structure where elements, called nodes, are stored in separate memory locations and connected using pointers. Unlike an array, a linked list does not require contiguous memory, so its size can grow or shrink dynamically during runtime.
+
+Each node contains two parts:
+- **Data** - the value stored in the node
+- **Next** - a pointer/reference to the next node in the list
+
+The first node is called the **head**. If the list is empty, the head points to `None`.
+
+## Types of Linked List
+
+### 1. Singly Linked List
+In a singly linked list, each node points to the next node, so traversal is possible in only one direction (forward).
+
+`10 -> 20 -> 30 -> None`
+
+- The last node points to `None`, which marks the end of the list.
+- We cannot move backwards to the previous node.
+- It uses less memory compared to a doubly linked list.
+
+### 2. Doubly Linked List
+In a doubly linked list, each node contains a pointer to both the next node and the previous node, so traversal is possible in both directions.
+
+`None <- 10 <-> 20 <-> 30 -> None`
+
+- We can move forward and backward.
+- Insertion and deletion are easier because we have access to the previous node.
+- It uses extra memory for storing the previous pointer.
+
+### 3. Circular Linked List
+In a circular linked list, the last node does not point to `None`. Instead, it points back to the first node (head), forming a circle.
+
+`10 -> 20 -> 30 -> 10 -> 20 -> ...`
+
+- There is no end in the list; traversal can continue in a loop.
+- It is useful in applications like round-robin scheduling and repeating playlists.
+- A circular linked list can be singly or doubly linked.
+
+## Basic Operations
+
+### Insertion
+A new node can be inserted at three positions:
+
+| Position | Description | Time Complexity |
+| :--- | :--- | :--- |
+| At the Beginning | The new node becomes the new head. No traversal is needed. | O(1) |
+| At the End | We traverse to the last node and attach the new node after it. | O(n) |
+| At a Given Position | We traverse to the required position and insert the node there. | O(n) |
+
+### Deletion
+A node can be deleted from the beginning, end, or a given position. To delete a node, the previous node's `next` pointer is updated to point to the node after the deleted node.
+
+| Position | Time Complexity |
+| :--- | :--- |
+| At the Beginning | O(1) |
+| At the End | O(n) |
+| At a Given Position | O(n) |
+
+### Traversal
+Visiting every node one by one, starting from the head, until we reach `None`. Time complexity is O(n).
+
+### Searching
+Checking each node one by one to find a target value. In the worst case, we may check all nodes, so time complexity is O(n).
+
+## Important Problems
+
+### 1. Reverse a Linked List
+Reversing means changing the direction of all pointers so that the last node becomes the head.
+
+Before: `10 -> 20 -> 30 -> None`
+After:  `30 -> 20 -> 10 -> None`
+
+This is done using three pointers: `prev`, `curr`, and `next`.
+- Time Complexity: O(n)
+- Space Complexity: O(1)
+
+### 2. Detect a Loop in a Linked List
+A loop exists when a node points back to a previous node instead of `None`, causing infinite traversal.
+
+This is solved using **Floyd's Cycle Detection Algorithm** (Slow and Fast Pointer method):
+- The `slow` pointer moves 1 step at a time.
+- The `fast` pointer moves 2 steps at a time.
+- If both pointers meet at the same node, a loop exists.
+- If the `fast` pointer reaches `None`, there is no loop.
+
+- Time Complexity: O(n)
+- Space Complexity: O(1)
+
+## Advantages
+- Dynamic size; it can grow or shrink as needed.
+- Insertion and deletion at the beginning are fast (O(1)).
+- No memory is wasted, as memory is allocated only when a node is created.
+
+## Disadvantages
+- Random access is not possible; we must traverse from the head to reach any node.
+- Extra memory is required to store pointers.
+- Searching takes O(n) time.
+
+## Time Complexity Summary
+
+| Operation | Singly Linked List |
+| :--- | :--- |
+| Access / Search | O(n) |
+| Insert at Beginning | O(1) |
+| Insert at End | O(n) |
+| Delete at Beginning | O(1) |
+| Delete at End | O(n) |
