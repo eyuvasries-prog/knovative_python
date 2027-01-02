@@ -233,3 +233,22 @@ This is solved using **Floyd's Cycle Detection Algorithm** (Slow and Fast Pointe
 | Insert at End | O(n) |
 | Delete at Beginning | O(1) |
 | Delete at End | O(n) |
+
+# searching , sorting and linked list memory table 
+Memory Table
+Topic	Story keyword
+Linear search   	    Room by room, onnu onnu-a paaru
+Binary search           Nadu paaru, half thookku (sorted venum)
+Bubble	                Pakkathu books swap, bubble mele varum
+Selection	            Sinna book select, front-la vai
+Insertion	            Card hand-la insert
+Merge	                Pirichu, apram merge
+Quick	                Pivot, left sinna, right periya
+Linked list	            Train coaches + links
+Singly	                One-way
+Doubly	                Two-way
+Circular	            Merry-go-round
+Reverse	                Train-a thirumbu
+Insertion               (LL)	Puthu coach, connect order mukkiyam
+Deletion                (LL)	Reconnect first, remove later
+Loop	                 Aamai and muyal, last link cut
